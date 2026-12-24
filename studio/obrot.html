@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carino · Obrót 360°</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;background:#f1f3ee;color:#153a2b;display:flex;flex-direction:column;align-items:center;font:15px system-ui,sans-serif}
+header,footer{width:min(1200px,100%);display:flex;align-items:center;gap:18px;padding:18px 22px}
+header{justify-content:space-between;flex-wrap:wrap}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+@media(max-width:550px){header,footer{padding:10px;gap:6px}header b{font-size:23px}header span{font-size:11px}}
+b{font:500 32px Georgia,serif;letter-spacing:-1px}
+span{font-size:13px;font-weight:600}
+main{width:min(1200px,100%);min-height:0;flex:1;display:grid;place-items:center;position:relative}
+img{position:absolute;height:100%;width:100%;object-fit:contain;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-drag:none}
+img:active{cursor:grabbing}
+input{flex:1;min-width:0;accent-color:#19563f;cursor:ew-resize}
+button{color:white;background:#19563f;border:none;border-radius:24px;padding:12px 20px;min-width:110px;font:600 14px system-ui;cursor:pointer}
+output{width:3em;font-variant-numeric:tabular-nums}
+small{padding:0 12px 16px;color:#45594f;text-align:center}
+</style>
+<header><a id="gallery">‹ Galeria</a><b>Carino</b><span>WOF1210 &nbsp; / &nbsp; 360°</span></header>
+<main><img alt="Dom Carino. Przeciągnij, aby obrócić." draggable="false"></main>
+<footer><button>Odtwórz</button><input type="range" min="0" max="35" value="0" aria-label="Obróć dom"><output>0°</output></footer>
+<small>Przeciągnij obraz lub użyj suwaka. 36 ujęć co 10° · Carino</small>
+<script>
+const img=document.querySelector('img'),slider=document.querySelector('input'),play=document.querySelector('button')
+const base=location.protocol==='file:'?'renders/':'/api/frame/'
+const hip=new URLSearchParams(location.search).get('model')==='newhouse'
+document.querySelector('#gallery').href=location.protocol==='file:'?
+  '../pilot/carino.html?model='+(hip?'newhouse':'carino'):(hip?'/newhouse':'/carino')
+const series=hip?'2d22394ec1164405b2b7ccb9':'2e191ada248aadc4b149596a'
+if(hip){
+  document.title='NewHouse 771 w3 · Obrót 360°'
+  document.querySelector('header b').textContent='NewHouse 771 w3'
+  document.querySelector('header span').textContent='KRZ1156  /  360°'
+  document.querySelector('small').textContent='Przeciągnij obraz lub użyj suwaka. 36 ujęć co 10° · NewHouse'
+  img.alt='NewHouse 771 w3. Przeciągnij, aby obrócić.'
+}
+const frames=Array.from({length:36},(_,i)=>base+series+'/'+String(i).padStart(3,'0')+'.png')
+let frame=0,timer,drag
+function show(i){
+  frame=(i%36+36)%36
+  img.src=frames[frame]
+  slider.value=frame
+  document.querySelector('output').value=(frame*10)+'°'
+  for(const d of [1,-1,2,-2])new Image().src=frames[(frame+d+36)%36]
+}
+function pause(){clearInterval(timer);timer=null;play.textContent='Odtwórz'}
+play.onclick=()=>{
+  if(timer)return pause()
+  timer=setInterval(()=>show(frame+1),180);play.textContent='Pauza'
+}
+img.onpointerdown=e=>{
+  pause();img.setPointerCapture(e.pointerId)
+  drag={x:e.clientX,frame}
+}
+img.onpointermove=e=>{if(drag)show(drag.frame-Math.round(36*(e.clientX-drag.x)/img.clientWidth))}
+img.onlostpointercapture=()=>drag=null
+slider.oninput=()=>{pause();show(+slider.value)}
+show(0)
+</script>
+</html>

@@ -1,0 +1,48 @@
+# Lokalne materiały robocze i referencje
+/Strona dom/
+/model domu */
+/test-blender/
+/AGENTS.md
+/PROGRESS.md
+/BRIEF.md
+/.agents/
+/.aws/
+/.codex/
+/.build/
+/tools/mcp
+/tools/check_mcp.py
+/tools/material_test.py
+/pilot/stage*/
+.env
+.env.*
+*.pem
+*.key
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+*.log
+*.zip
+*.zip.tmp
+*.blend*
+.DS_Store
+Thumbs.db
+
+# Duże zasoby z wydania oraz pliki tworzone w czasie pracy
+/assets/environment/
+/assets/master/
+/studio/renders/
+/pilot/out/*
+!/pilot/out/base/
+!/pilot/out/edited/
+!/pilot/out/newhouse/
+!/pilot/out/newhouse-edited/
+!/pilot/out/exterior/
+/pilot/out/*/*
+!/pilot/out/*/config.json
+!/pilot/out/*/carino.glb
+!/pilot/out/*/newhouse.glb
+!/pilot/out/exterior/index.html
+!/pilot/out/exterior/*/
+/pilot/out/exterior/*/*
+!/pilot/out/exterior/*/config.json

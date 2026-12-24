@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carino · Próbki materiałów</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#233831;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1200px,94%);margin:3vh auto}h1{font:normal clamp(30px,4vw,54px)/1.1 Georgia,serif;margin:8px 0}
+p{margin:8px 0 16px}small{font-weight:600;letter-spacing:.18em;color:#526962}
+figure{margin:0;position:relative;overflow:hidden;border-radius:8px;--cut:50%;background:#c9c6c1}
+img{display:block;width:100%}#source{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.line{position:absolute;left:var(--cut);top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px #0005}
+.line:after{content:"↔";position:absolute;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:50%;width:36px;text-align:center;line-height:36px;font-size:22px}
+input{position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:ew-resize;opacity:0}
+figure:focus-within{outline:3px solid #477460;outline-offset:3px}
+nav{display:flex;align-items:center;justify-content:space-between;margin:10px 0;gap:8px}
+button{color:white;background:#254b40;padding:9px 16px;border:0;border-radius:6px;cursor:pointer;font:inherit}
+button:hover{background:#386b57}output{font-size:14px;text-align:center}ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+li{border-top:1px solid #bec9c3;padding-top:8px}a{color:inherit}span{display:block;color:#54665f;font-size:14px}
+@media(max-width:650px){ol{grid-template-columns:repeat(2,1fr)}button{padding:9px;font-size:14px}output{font-size:12px}}
+</style>
+<main>
+<small>CARINO &nbsp; / &nbsp; 01–08</small>
+<h1>Próbki materiałów</h1>
+<p>Przeciągnij linię na obrazie. Po lewej są mapy źródłowe, po prawej pakiet WWW. Obie tablice wyrenderowano w Blenderze Cycles.</p>
+<figure id="board">
+<img src="checks/web.png" alt="Dwa rzędy po cztery próbki w kolejności z listy poniżej">
+<img src="checks/master.png" id="source" alt="">
+<div class="line"></div>
+<input type="range" min="0" max="100" value="50" aria-label="Udział obrazu źródłowego" id="cut">
+</figure>
+<nav><button data-pos="100">Tylko źródłowe</button><output id="split" for="cut">50% / 50%</output><button data-pos="0">Tylko WWW</button></nav>
+<ol>
+<li><a href="checks/plaster-fine.jpg">01 · Tynk</a><span>1 × 1 m, założenie</span></li>
+<li><a href="checks/brick-light.jpg">02 · Jasna cegła</a><span>1,1 × 1,1 m</span></li>
+<li><a href="checks/wood-oak.jpg">03 · Dąb</a><span>0,8 × 0,8 m</span></li>
+<li><a href="checks/stone-split.jpg">04 · Piaskowiec</a><span>3 × 1,5 m</span></li>
+<li><a href="checks/tile-flat.jpg">05 · Dachówka</a><span>2,9 × 2,9 m</span></li>
+<li><a href="checks/metal-seam.jpg">06 · Blacha</a><span>Rozstaw 50 cm</span></li>
+<li>07 · Aluminium<span>Powłoka lakierowana</span></li>
+<li>08 · Szkło<span>Tafla 6 mm i kula testowa</span></li>
+</ol>
+<p>Każda próbka ma bok 1,2 m. Linki pokazują powtórzenie tekstury 2 × 2. W próbce 06 po lewej widać wypukły rąbek, a po prawej jego uproszczenie na płaskiej powierzchni.</p>
+</main>
+<script>
+const cut=document.querySelector('#cut')
+function update(){
+  document.querySelector('#board').style.setProperty('--cut',cut.value+'%')
+  document.querySelector('#split').value=cut.value+'% / '+(100-cut.value)+'%'
+}
+cut.addEventListener('input',update)
+document.querySelectorAll('button').forEach(button=>button.onclick=()=>{cut.value=button.dataset.pos; update()})
+update()
+</script>
+</html>

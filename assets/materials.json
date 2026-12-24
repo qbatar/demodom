@@ -1,0 +1,35 @@
+{
+  "plaster-fine": {
+    "label":"Tynk drobnoziarnisty", "source":"Plaster001", "sizeM":[1,1], "scaleBasis":"estimate",
+    "normalStrength":0.32, "heightRangeM":0.0015, "colorGain":1.0, "metalness":0
+  },
+  "brick-light": {
+    "label":"Jasna cegła", "source":"Bricks038", "sizeM":[1.1,1.1], "scaleBasis":"ambientCG",
+    "normalStrength":0.9, "heightRangeM":0.012, "colorGain":1.0, "metalness":0
+  },
+  "wood-oak": {
+    "label":"Dąb naturalny", "source":"Wood049", "sizeM":[0.8,0.8], "scaleBasis":"ambientCG",
+    "normalStrength":0.65, "heightRangeM":0.001, "colorGain":1.0, "metalness":0
+  },
+  "stone-split": {
+    "label":"Piaskowiec łupany", "source":"Bricks083", "sizeM":[3,1.5], "scaleBasis":"ambientCG",
+    "normalStrength":1.0, "heightRangeM":0.035, "colorGain":1.0, "metalness":0
+  },
+  "tile-flat": {
+    "label":"Dachówka płaska", "source":"RoofingTiles015A", "sizeM":[2.9,2.9], "scaleBasis":"ambientCG",
+    "normalStrength":1.0, "heightRangeM":0.035, "colorGain":5.5, "metalness":0
+  },
+  "metal-seam": {
+    "label":"Blacha na rąbek", "source":"local", "sizeM":[0.5,0.5], "scaleBasis":"profile",
+    "normalStrength":1.0, "heightRangeM":0.025, "colorGain":1.0, "metalness":0.0, "roughness":0.32,
+    "profile":{"crownWidthM":0.009,"baseWidthM":0.019}
+  },
+  "metal-coated": {
+    "label":"Aluminium lakierowane", "source":"local", "metalness":0.0, "roughness":0.28,
+    "colorGain":1.0, "ior":1.5
+  },
+  "glass-clear": {
+    "label":"Szkło bezbarwne", "source":"local", "metalness":0.0, "roughness":0.025,
+    "colorGain":1.0, "ior":1.52, "transmission":1.0, "thicknessM":0.006
+  }
+}

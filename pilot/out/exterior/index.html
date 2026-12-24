@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma · Detale zewnętrzne</title>
+<style>
+@font-face{font-family:Forma;src:url(/manrope-latin-wght-normal.woff2);font-weight:200 800}
+@font-face{font-family:Forma;src:url(/manrope-latin-ext-wght-normal.woff2);font-weight:200 800;unicode-range:U+0100-024F}
+*{box-sizing:border-box}
+body{margin:0;color:#1a3028;background:#f6f7f4;font:14px Forma,Arial,sans-serif}
+main{width:min(1360px,94%);margin:auto}
+header,footer,nav,.actions{display:flex;align-items:center;gap:12px}
+header{height:76px;border-bottom:1px solid #d6dfd8;justify-content:space-between}
+header b{font-size:27px;color:#164b38;letter-spacing:-1.6px}
+header span{font-size:12px;color:#566c61;font-weight:650}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.16;letter-spacing:-1.2px;margin:6px 0 15px}
+p{color:#53685c;line-height:1.6;margin:0}
+article{display:grid;grid-template-columns:244px minmax(0,1fr);gap:30px;margin:32px 0 14px}
+nav{flex-direction:column;align-items:stretch;gap:5px;margin-top:22px}
+a,button{padding:11px 15px;border-radius:10px;font:inherit;font-weight:700;font-size:13px;border:0;text-decoration:none;color:#154934;background:#e6eee7;cursor:pointer}
+a:hover,button:hover{background:#d7e6dc}
+button{text-align:left;background:transparent;display:flex;align-items:center;gap:14px}
+button span{font-size:11px;opacity:.76}
+button[aria-pressed=true],#edit{color:white;background:#19563f}
+figure{margin:0;min-width:0}
+#frame{position:relative;overflow:hidden;border-radius:14px;background:#d6dfd8;aspect-ratio:20/13;max-height:calc(100dvh - 211px);margin:auto;--x:40%}
+img{width:100%;height:100%;position:absolute;inset:0}
+#past{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0}
+#frame:focus-within{outline:3px solid #2d7659;outline-offset:3px}
+#divider{position:absolute;top:0;bottom:0;background:#fff;width:2px;left:var(--x);pointer-events:none}
+#divider:after{content:"‹  ›";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:41px;height:41px;line-height:38px;text-align:center;white-space:pre;color:#174e3c;background:white;font-size:24px;box-shadow:0 3px 14px #0003}
+label{position:absolute;top:16px;left:16px;border-radius:8px;background:#14251ec7;color:white;padding:7px 12px;font-weight:650;font-size:12px;pointer-events:none}
+#now{left:auto;right:16px}
+#frame.single :is(label,input,#divider,#past){display:none}
+footer{justify-content:space-between;margin:16px 0 24px;flex-wrap:wrap}
+#caption{max-width:510px;font-size:13px}
+.actions{flex-wrap:wrap;gap:7px}
+@media(max-width:900px){
+ article{display:block;margin:16px 0} header{height:57px} h1{margin-bottom:5px}
+ nav{margin:13px 0;flex-direction:row;overflow-x:auto;padding-bottom:5px}
+ button{white-space:nowrap;background:#e6eee7;padding:10px}
+ button span{display:none}#frame{max-height:none}
+}
+@media(max-width:550px){header span{font-size:10px}header b{font-size:23px}label{top:9px;left:9px}#now{right:9px}}
+</style>
+<main>
+<header><b>Forma</b><span>STUDIUM DETALU &nbsp; / &nbsp; CYCLES</span></header>
+<article>
+<aside>
+<h1>Detale zewnętrzne</h1>
+<p>Przesuń suwak, żeby porównać obie wersje z tej samej kamery.</p>
+<nav aria-label="Wybór ujęcia"></nav>
+</aside>
+<figure>
+<div id="frame">
+<img id="current" alt=""><img id="past" alt="">
+<div id="divider"></div>
+<label>Przed</label><label id="now">Po</label>
+<input aria-label="Ile pokazać ze starszej wersji" type="range" min="0" max="100" value="40">
+</div>
+<footer><p id="caption"></p><div class="actions"><a id="full" target="_blank" rel="noopener">Pełny rozmiar ↗</a><a id="edit">Otwórz wariant w 3D</a></div></footer>
+</figure>
+</article>
+</main>
+<script>
+const shots=[
+ ['hip','roof','Dach kopertowy','Carino · Dachówki, gąsiory, rynny i kołnierze okien dachowych.'],
+ ['hip','window','Okno i okiennice','Carino · Otwarta rama, pochylone lamele i prowadnice żaluzji.'],
+ ['gable','roof','Dach dwuspadowy','NewHouse · Podbitka, rąbki blachy, kalenica oraz obróbki szczytu.'],
+ ['gable','door','Drzwi wejściowe','NewHouse · Skrzydło z przeszkleniem, pochwytem i progiem.'],
+ ['gable','gate','Bramy garażowe','NewHouse · Niezależne skrzydła, profile i uszczelki.'],
+ ['flat','roof','Dach płaski','Carino · Nowe ujęcie attyki, obróbek i świetlików.'],
+ ['mono','roof','Dach jednospadowy','NewHouse · Nowe ujęcie połaci i wysokiego okapu.']
+]
+const $=q=>document.querySelector(q),frame=$('#frame'),range=$('input')
+range.oninput=()=>frame.style.setProperty('--x',range.value+'%')
+let selection
+async function show(i){
+  selection=i
+  const [key,shot,name,caption]=shots[i],path=key+'/'+shot+'-',single=i>=5
+  for(const [j,b] of document.querySelectorAll('button').entries())b.setAttribute('aria-pressed',j===i)
+  frame.classList.toggle('single',single)
+  $('#caption').textContent=caption
+  $('#current').src=$('#full').href=path+'after.png'
+  $('#current').alt=caption
+  if(!single)$('#past').src=path+'before.png'
+  $('#past').alt='Poprzednia wersja · '+name
+  const link=$('#edit')
+  link.hidden=true
+  if(location.protocol==='file:')return
+  const response=await fetch(key+'/config.json')
+  if(!response.ok)return
+  const data=await response.json()
+  if(i!==selection)return
+  link.href=(data.modelId==='newhouse'?'/?model=newhouse':'/')+'#projekt='+encodeURIComponent(JSON.stringify(data))
+  link.hidden=false
+}
+shots.forEach((s,i)=>{
+  const b=document.createElement('button')
+  b.innerHTML='<span>0'+(i+1)+'</span>'+s[2]
+  b.onclick=()=>show(i)
+  $('nav').append(b)
+})
+show(0)
+</script>
+</html>

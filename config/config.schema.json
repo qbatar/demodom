@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Konfiguracja domu",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "modelId", "modelVersion", "unit", "dimensions", "openings", "finishes"],
+  "properties": {
+    "schemaVersion": {"type": "integer", "enum": [1,2]},
+    "options": {"type":"object"},
+    "modelId": {"$ref": "#/$defs/id"},
+    "modelVersion": {"type": "integer", "minimum": 1},
+    "unit": {"const": "m"},
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "depth", "wallHeight"],
+      "properties": {
+        "width": {"$ref": "#/$defs/length"},
+        "depth": {"$ref": "#/$defs/length"},
+        "wallHeight": {"$ref": "#/$defs/length"}
+      }
+    },
+    "openings": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["wall", "kind", "offset", "width", "height", "sill"],
+        "properties": {
+          "wall": {"$ref": "#/$defs/id"},
+          "kind": {"enum": ["window", "door", "slider", "balcony", "garage"]},
+          "offset": {"$ref": "#/$defs/length"},
+          "width": {"$ref": "#/$defs/length"},
+          "height": {"$ref": "#/$defs/length"},
+          "sill": {"type": "number", "minimum": 0}
+        },
+        "if": {"properties": {"kind": {"enum": ["door", "slider", "balcony", "garage"]}}},
+        "then": {"properties": {"sill": {"const": 0}}}
+      }
+    },
+    "finishes": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["material", "color"],
+        "properties": {
+          "material": {"$ref": "#/$defs/id"},
+          "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "maxLength": 7}
+        }
+      }
+    }
+  },
+  "if": {"properties":{"schemaVersion":{"const":2}}},
+  "then": {"required":["options"]},
+  "else": {"not":{"required":["options"]}},
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$", "maxLength": 64},
+    "length": {"type": "number", "exclusiveMinimum": 0}
+  }
+}

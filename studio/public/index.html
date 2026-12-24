@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carino · Forma | Konfigurator domów</title>
+<link rel="icon" type="image/svg+xml" href="/mark.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/three.module.min.js"}}</script>
+<header>
+  <div class="brand"><img src="/mark.svg" alt="" width="39" height="39">Forma</div>
+  <span class="divider"></span><select id="project" aria-label="Projekt domu" disabled>
+    <option value="carino">Carino</option><option value="newhouse">NewHouse 771 w3</option>
+  </select><span class="code">WOF1210</span>
+  <div class="grow"></div><button id="quote" title="Przejdź do kosztorysu demo"></button><div class="grow"></div>
+  <a id="showcase" href="/demo" target="_blank" rel="noopener" class="plain">Kolekcja domów ↗</a>
+  <button id="open" class="plain" aria-label="Wczytaj projekt"><i data-icon="folder"></i><span>Wczytaj</span></button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <button id="save" class="green" aria-label="Zapisz projekt"><i data-icon="save"></i><span>Zapisz projekt</span></button>
+  <button id="share" class="plain" title="Udostępnij projekt" aria-label="Udostępnij projekt"><i data-icon="share"></i><span>Udostępnij</span></button>
+</header>
+<nav id="steps" aria-label="Etapy konfiguracji"></nav>
+<main>
+<section id="stage" aria-label="Widok domu">
+  <div id="frame"><canvas id="canvas" aria-label="Obracany model 3D domu Carino"></canvas>
+    <div id="comparison" hidden><img alt="Render referencyjny Cycles"><input type="range" min="0" max="100" value="50" aria-label="Porównaj z Cycles"><span>Cycles</span><span>Widok 3D</span></div>
+    <div id="output" hidden></div>
+  </div>
+  <div id="drawing" hidden></div>
+  <div class="hud" id="tools"><div class="float" id="viewModes"></div><div id="extras" class="float" hidden></div></div>
+  <div class="hud left">
+    <label class="float picker"><i data-icon="cube"></i><select id="view" aria-label="Kamera">
+      <option value="home">Perspektywa</option><option value="front">Od frontu</option><option value="side">Prawy bok</option>
+      <option value="garden">Od ogrodu</option><option value="patio">Taras</option><option value="roof">Z góry</option><option value="match">Kadr Cycles</option></select><i data-icon="down"></i></label>
+  </div>
+  <div class="hud right">
+    <div class="float" id="history"><button id="undo" title="Cofnij" disabled><i data-icon="undo"></i></button><button id="redo" title="Ponów" disabled><i data-icon="redo"></i></button></div>
+    <button id="expand" title="Pełny ekran" class="float"><i data-icon="expand"></i></button>
+  </div>
+  <div class="hud bottom">
+    <div class="float" id="quick"><button id="daylight" title="Zmień porę dnia">Dzień</button><button id="rotate" aria-pressed="false"><i data-icon="play"></i>Autoobrót</button></div>
+    <div class="float">
+      <button id="minus" title="Oddal"><i data-icon="minus"></i></button>
+      <button id="plus" title="Przybliż"><i data-icon="plus"></i></button>
+      <span class="divider"></span>
+      <button id="home" title="Przywróć kamerę"><i data-icon="focus"></i></button>
+    </div>
+  </div>
+  <div id="hint"><i data-icon="orbit"></i> Przeciągnij, aby obrócić</div>
+  <div id="loading">Przygotowuję model 3D…</div>
+</section>
+<aside>
+  <div id="edit">
+    <div class="sidehead"><h1>Konfiguracja</h1><button id="reset" title="Przywróć ustawienia początkowe"><i data-icon="reset"></i>Resetuj</button></div>
+    <div id="sections"></div>
+  </div>
+  <div id="visual" hidden></div>
+  <footer><div id="paging"><button id="prev" title="Poprzedni krok"><i data-icon="back"></i></button><button id="next"></button></div><button id="visualize" class="green wide"><i data-icon="camera"></i>Wizualizacja<span class="grow"></span><i data-icon="next"></i></button></footer>
+</aside>
+</main>
+<dialog id="links"><form method="dialog"><button class="plain" aria-label="Zamknij"><i data-icon="close"></i></button></form><h2>Udostępnij wariant</h2><p class="note">Link zawiera ustawienia domu. Odbiorca potrzebuje dostępu do tej samej aplikacji. Przy pracy na localhost możesz przekazać zapisany plik JSON.</p><input id="url" class="select" aria-label="Adres wariantu" readonly><button class="green" id="copy">Kopiuj link</button></dialog>
+<dialog id="incoming"><h2>Otworzyć wariant z linku?</h2><p class="note">Zastąpi bieżącą wersję w tej przeglądarce. Możesz cofnąć zmianę.</p><form method="dialog"><button class="plain">Pomiń</button><button class="green" value="open">Otwórz wariant</button></form></dialog>
+<div id="paper"></div>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/app.js"></script>
+</html>

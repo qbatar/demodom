@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "modelId": "carino",
+  "modelVersion": 2,
+  "unit": "m",
+  "dimensions": {
+    "width": 7.1,
+    "depth": 9.8,
+    "wallHeight": 4.15
+  },
+  "openings": {
+    "utility": {
+      "wall": "front",
+      "kind": "window",
+      "offset": 2.46,
+      "width": 1.5,
+      "height": 0.9,
+      "sill": 1.43
+    },
+    "entrance": {
+      "wall": "entry",
+      "kind": "door",
+      "offset": 1.08,
+      "width": 1.02,
+      "height": 2.1,
+      "sill": 0
+    },
+    "kitchen": {
+      "wall": "right",
+      "kind": "window",
+      "offset": 2.31,
+      "width": 1.5,
+      "height": 1.5,
+      "sill": 0.83
+    },
+    "dining": {
+      "wall": "right",
+      "kind": "window",
+      "offset": 5.35,
+      "width": 1.5,
+      "height": 1.5,
+      "sill": 0.83
+    },
+    "terrace": {
+      "wall": "rear",
+      "kind": "slider",
+      "offset": 1.93,
+      "width": 2.4,
+      "height": 2.33,
+      "sill": 0
+    },
+    "loft": {
+      "wall": "front-gable",
+      "kind": "balcony",
+      "offset": 3.45,
+      "width": 1.5,
+      "height": 2.2,
+      "sill": 0
+    },
+    "balcony-left": {
+      "wall": "rear-gable",
+      "kind": "balcony",
+      "offset": 2.45,
+      "width": 0.9,
+      "height": 2.2,
+      "sill": 0
+    },
+    "balcony-right": {
+      "wall": "rear-gable",
+      "kind": "balcony",
+      "offset": 4.45,
+      "width": 0.9,
+      "height": 2.2,
+      "sill": 0
+    }
+  },
+  "finishes": {
+    "facade": {
+      "material": "brick-light",
+      "color": "#DFCEB9"
+    },
+    "gables": {
+      "material": "wood-oak",
+      "color": "#FFFFFF"
+    },
+    "base": {
+      "material": "stone-split",
+      "color": "#FFFFFF"
+    },
+    "roof": {
+      "material": "metal-seam",
+      "color": "#434B52"
+    },
+    "frames": {
+      "material": "metal-coated",
+      "color": "#282A2C"
+    },
+    "entry-door": {
+      "material": "wood-oak",
+      "color": "#B69174"
+    },
+    "glazing": {
+      "material": "glass-clear",
+      "color": "#FFFFFF"
+    }
+  }
+}

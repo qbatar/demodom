@@ -1,0 +1,442 @@
+{
+  "master/plaster-fine/color.jpg": [
+    [
+      4.055,
+      2.875
+    ],
+    [
+      2.902,
+      2.827
+    ]
+  ],
+  "master/plaster-fine/height.jpg": [
+    [
+      3.061,
+      2.899
+    ],
+    [
+      3.419,
+      2.618
+    ]
+  ],
+  "master/plaster-fine/normal.jpg": [
+    [
+      20.648,
+      20.174
+    ],
+    [
+      21.47,
+      20.094
+    ]
+  ],
+  "master/plaster-fine/roughness.jpg": [
+    [
+      0.876,
+      0.838
+    ],
+    [
+      0.98,
+      0.774
+    ]
+  ],
+  "master/brick-light/ao.jpg": [
+    [
+      3.584,
+      4.213
+    ],
+    [
+      14.427,
+      14.372
+    ]
+  ],
+  "master/brick-light/color.jpg": [
+    [
+      7.691,
+      8.485
+    ],
+    [
+      8.448,
+      12.565
+    ]
+  ],
+  "master/brick-light/height.jpg": [
+    [
+      0.461,
+      0.823
+    ],
+    [
+      0.54,
+      2.111
+    ]
+  ],
+  "master/brick-light/normal.jpg": [
+    [
+      8.806,
+      12.678
+    ],
+    [
+      12.679,
+      15.535
+    ]
+  ],
+  "master/brick-light/roughness.jpg": [
+    [
+      5.33,
+      5.867
+    ],
+    [
+      7.976,
+      6.217
+    ]
+  ],
+  "master/wood-oak/color.jpg": [
+    [
+      1.81,
+      1.782
+    ],
+    [
+      3.951,
+      4.668
+    ]
+  ],
+  "master/wood-oak/height.jpg": [
+    [
+      1.43,
+      1.574
+    ],
+    [
+      3.812,
+      5.782
+    ]
+  ],
+  "master/wood-oak/normal.jpg": [
+    [
+      3.929,
+      4.392
+    ],
+    [
+      7.426,
+      9.899
+    ]
+  ],
+  "master/wood-oak/roughness.jpg": [
+    [
+      6.853,
+      6.752
+    ],
+    [
+      14.592,
+      15.656
+    ]
+  ],
+  "master/stone-split/ao.jpg": [
+    [
+      5.422,
+      5.587
+    ],
+    [
+      11.354,
+      9.647
+    ]
+  ],
+  "master/stone-split/color.jpg": [
+    [
+      9.381,
+      9.827
+    ],
+    [
+      12.394,
+      13.175
+    ]
+  ],
+  "master/stone-split/height.jpg": [
+    [
+      0.786,
+      1.113
+    ],
+    [
+      2.065,
+      2.089
+    ]
+  ],
+  "master/stone-split/normal.jpg": [
+    [
+      7.901,
+      10.043
+    ],
+    [
+      14.053,
+      14.058
+    ]
+  ],
+  "master/stone-split/roughness.jpg": [
+    [
+      2.244,
+      2.001
+    ],
+    [
+      2.857,
+      2.965
+    ]
+  ],
+  "master/tile-flat/ao.jpg": [
+    [
+      2.806,
+      9.278
+    ],
+    [
+      0.25,
+      6.782
+    ]
+  ],
+  "master/tile-flat/color.jpg": [
+    [
+      1.42,
+      1.038
+    ],
+    [
+      1.14,
+      0.992
+    ]
+  ],
+  "master/tile-flat/height.jpg": [
+    [
+      1.985,
+      4.017
+    ],
+    [
+      0.318,
+      3.347
+    ]
+  ],
+  "master/tile-flat/normal.jpg": [
+    [
+      2.685,
+      5.936
+    ],
+    [
+      0.741,
+      7.497
+    ]
+  ],
+  "master/tile-flat/roughness.png": [
+    [
+      0.0,
+      3.629
+    ],
+    [
+      3.045,
+      3.712
+    ]
+  ],
+  "master/metal-seam/height.png": [
+    [
+      0.0,
+      14.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "master/metal-seam/normal.png": [
+    [
+      0.0,
+      2.333
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "web/plaster-fine/color.webp": [
+    [
+      4.503,
+      3.859
+    ],
+    [
+      3.391,
+      3.917
+    ]
+  ],
+  "web/plaster-fine/normal.webp": [
+    [
+      14.952,
+      14.723
+    ],
+    [
+      11.032,
+      13.54
+    ]
+  ],
+  "web/plaster-fine/roughness.webp": [
+    [
+      1.882,
+      1.487
+    ],
+    [
+      1.58,
+      1.323
+    ]
+  ],
+  "web/brick-light/ao.webp": [
+    [
+      4.238,
+      8.007
+    ],
+    [
+      11.565,
+      26.047
+    ]
+  ],
+  "web/brick-light/color.webp": [
+    [
+      8.863,
+      9.928
+    ],
+    [
+      5.487,
+      16.328
+    ]
+  ],
+  "web/brick-light/normal.webp": [
+    [
+      8.815,
+      11.794
+    ],
+    [
+      7.311,
+      22.36
+    ]
+  ],
+  "web/brick-light/roughness.webp": [
+    [
+      2.664,
+      2.664
+    ],
+    [
+      3.85,
+      7.696
+    ]
+  ],
+  "web/wood-oak/color.webp": [
+    [
+      3.39,
+      3.219
+    ],
+    [
+      6.648,
+      9.771
+    ]
+  ],
+  "web/wood-oak/normal.webp": [
+    [
+      2.236,
+      2.581
+    ],
+    [
+      5.195,
+      7.803
+    ]
+  ],
+  "web/wood-oak/roughness.webp": [
+    [
+      7.433,
+      8.428
+    ],
+    [
+      16.18,
+      21.356
+    ]
+  ],
+  "web/stone-split/ao.webp": [
+    [
+      7.093,
+      9.163
+    ],
+    [
+      18.362,
+      18.371
+    ]
+  ],
+  "web/stone-split/color.webp": [
+    [
+      8.143,
+      8.429
+    ],
+    [
+      12.415,
+      13.024
+    ]
+  ],
+  "web/stone-split/normal.webp": [
+    [
+      7.169,
+      10.066
+    ],
+    [
+      16.768,
+      16.781
+    ]
+  ],
+  "web/stone-split/roughness.webp": [
+    [
+      4.095,
+      3.75
+    ],
+    [
+      4.913,
+      5.707
+    ]
+  ],
+  "web/tile-flat/ao.webp": [
+    [
+      12.464,
+      20.459
+    ],
+    [
+      1.333,
+      21.875
+    ]
+  ],
+  "web/tile-flat/color.webp": [
+    [
+      1.623,
+      1.397
+    ],
+    [
+      1.309,
+      1.269
+    ]
+  ],
+  "web/tile-flat/normal.webp": [
+    [
+      9.816,
+      19.018
+    ],
+    [
+      0.366,
+      20.736
+    ]
+  ],
+  "web/tile-flat/roughness.webp": [
+    [
+      4.995,
+      7.117
+    ],
+    [
+      3.679,
+      8.423
+    ]
+  ],
+  "web/metal-seam/normal.png": [
+    [
+      0.0,
+      2.333
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ]
+}

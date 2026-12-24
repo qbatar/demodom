@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carino · Porównanie wariantów</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#233831;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1100px,94%);margin:3vh auto}h1{font:normal clamp(30px,4vw,54px)/1.1 Georgia,serif;margin:8px 0}
+p{margin:8px 0 16px}small{font-weight:600;letter-spacing:.18em;color:#526962}
+figure{margin:0;position:relative;overflow:hidden;border-radius:8px;--cut:50%;background:#c9c6c1}
+img{display:block;width:100%}#source{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.line{position:absolute;left:var(--cut);top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px #0005}
+.line:after{content:"↔";position:absolute;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:50%;width:36px;text-align:center;line-height:36px;font-size:22px}
+input{position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:ew-resize;opacity:0}
+figure:focus-within{outline:3px solid #477460;outline-offset:3px}
+nav{display:flex;align-items:center;justify-content:space-between;margin:10px 0;gap:8px}
+button{color:white;background:#254b40;padding:9px 16px;border:0;border-radius:6px;cursor:pointer;font:inherit}
+button:hover{background:#386b57}output{font-size:14px;text-align:center}ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+li{border-top:1px solid #bec9c3;padding-top:8px}a{color:inherit}span{display:block;color:#54665f;font-size:14px}
+.pick{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:15px 0}
+label{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:5px}
+select{font:normal 16px system-ui;padding:9px 28px 9px 10px;color:inherit;background:#fff;border:1px solid #bec9c3;border-radius:6px;max-width:100%}
+.pick output{margin-left:auto}
+@media(max-width:650px){ol{grid-template-columns:repeat(2,1fr)}button{padding:9px;font-size:14px}output{font-size:12px}}
+</style>
+
+<main>
+<small>CARINO &nbsp; / &nbsp; ETAP 3.5</small>
+<h1>Elewacja, wejście i dach</h1>
+<div class="pick">
+<label>Wybierz kadr
+<select id="camera">
+<option value="front">Bryła</option><option value="detail">Detal wejścia</option><option value="roof">Połać i okno dachowe</option></select></label>
+<label>Co chcesz porównać?
+<select id="mode">
+<option value="base">Przed i po · tynk</option>
+<option value="edited">Przed i po · cegła</option>
+<option value="variants">Tynk i cegła · oba po zmianach</option>
+</select></label>
+<output id="split" for="cut">50% / 50%</output></div>
+<figure id="board">
+<img src="stage35/base/front.png" id="edited" alt="Etap 3.5">
+<img src="stage3/base/front.png" id="source" alt="Etap 3">
+<div class="line"></div>
+<input type="range" min="0" max="100" value="50" aria-label="Udział lewego kadru" id="cut">
+</figure>
+<nav><button data-pos="100">Etap 3</button><button data-pos="50">Porównaj</button><button data-pos="0">Etap 3.5</button></nav>
+<p id="note"></p>
+<section id="changes" hidden>
+<ol>
+<li>Szerokość<span>6,90 → 7,10 m</span></li>
+<li>Głębokość<span>9,55 → 9,80 m</span></li>
+<li>Kalenica od terenu<span>8,01 → 8,19 m</span></li>
+<li>Stolarka<span>Okno 50 cm w prawo, drzwi 20 cm ku frontowi</span></li>
+</ol></section>
+<p>Wizualizacje powstały w Blenderze Cycles. W obu etapach zachowano ustawienia kamer frontu i wejścia. W etapie 3.5 zmieniło się również oświetlenie. Próbka obejmuje front i prawą elewację. Tył jest tymczasowy.</p>
+</main>
+<script>
+const camera=document.querySelector('#camera'), mode=document.querySelector('#mode')
+const source=document.querySelector('#source'), edited=document.querySelector('#edited')
+function display(){
+  const view=camera.value, roof=view==='roof'
+  mode.options[0].disabled=mode.options[1].disabled=roof
+  mode.options[2].textContent=roof?'Dachówka i blacha · etap 3.5':'Tynk i cegła · oba po zmianach'
+  if(roof) mode.value='variants'
+  const variants=mode.value==='variants'
+  source.src=(variants?'stage35/base/':'stage3/'+mode.value+'/')+view+'.png'
+  edited.src='stage35/'+(variants?'edited':mode.value)+'/'+view+'.png'
+  source.alt=variants?'Tynk i dachówka':'Etap 3'
+  edited.alt=variants?'Cegła i blacha':'Etap 3.5'
+  document.querySelector('[data-pos="100"]').textContent=variants?(roof?'Dachówka':'Tynk'):source.alt
+  document.querySelector('[data-pos="0"]').textContent=variants?(roof?'Blacha':'Cegła'):edited.alt
+  document.querySelector('#changes').hidden=!variants
+  document.querySelector('#note').textContent=roof?
+    'Zbliżenie połaci powstało w etapie 3.5. Po lewej są pojedyncze dachówki, po prawej blacha na rąbek.':
+    variants?'Przeciągnij linię, żeby porównać konfiguracje po zmianach. Po lewej jest wersja bazowa.':
+    'Przeciągnij linię, żeby sprawdzić zmiany przy tej samej konfiguracji i kamerze. Po lewej etap 3, po prawej poprawiony model, materiały i światło.'
+}
+camera.onchange=mode.onchange=display
+display()
+const cut=document.querySelector('#cut')
+function update(){
+  document.querySelector('#board').style.setProperty('--cut',cut.value+'%')
+  document.querySelector('#split').value=cut.value+'% / '+(100-cut.value)+'%'
+}
+cut.addEventListener('input',update)
+document.querySelectorAll('button').forEach(button=>button.onclick=()=>{cut.value=button.dataset.pos; update()})
+update()
+</script>
+</html>

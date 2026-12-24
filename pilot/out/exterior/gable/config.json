@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 2,
+  "modelId": "newhouse",
+  "modelVersion": 1,
+  "unit": "m",
+  "dimensions": {
+    "width": 14.35,
+    "depth": 16.4,
+    "wallHeight": 3.814
+  },
+  "openings": {
+    "corner": {
+      "wall": "entry",
+      "kind": "window",
+      "offset": 1.61,
+      "width": 2.9,
+      "height": 1.35,
+      "sill": 1.05
+    },
+    "entrance": {
+      "wall": "entry",
+      "kind": "door",
+      "offset": 5.7,
+      "width": 1.48,
+      "height": 2.4,
+      "sill": 0
+    },
+    "gate": {
+      "wall": "gate",
+      "kind": "garage",
+      "offset": 3.45,
+      "width": 5,
+      "height": 2.35,
+      "sill": 0
+    },
+    "slot-1": {
+      "wall": "garage",
+      "kind": "window",
+      "offset": 1.53,
+      "width": 0.4,
+      "height": 2.08,
+      "sill": 0.32
+    },
+    "slot-2": {
+      "wall": "garage",
+      "kind": "window",
+      "offset": 2.56,
+      "width": 0.4,
+      "height": 2.08,
+      "sill": 0.32
+    },
+    "service": {
+      "wall": "side",
+      "kind": "door",
+      "offset": 0.98,
+      "width": 1,
+      "height": 2.4,
+      "sill": 0
+    },
+    "study": {
+      "wall": "side",
+      "kind": "window",
+      "offset": 3.56,
+      "width": 1.8,
+      "height": 2.4,
+      "sill": 0
+    },
+    "bedroom": {
+      "wall": "side",
+      "kind": "window",
+      "offset": 6.9,
+      "width": 1.8,
+      "height": 2.4,
+      "sill": 0
+    },
+    "garden": {
+      "wall": "rear",
+      "kind": "window",
+      "offset": 4.86,
+      "width": 1.5,
+      "height": 2.4,
+      "sill": 0
+    },
+    "suite": {
+      "wall": "suite",
+      "kind": "slider",
+      "offset": 1.58,
+      "width": 2.4,
+      "height": 2.4,
+      "sill": 0
+    },
+    "terrace": {
+      "wall": "patio",
+      "kind": "slider",
+      "offset": 3.55,
+      "width": 3.3,
+      "height": 2.4,
+      "sill": 0
+    },
+    "living": {
+      "wall": "left",
+      "kind": "slider",
+      "offset": 2.08,
+      "width": 3.1,
+      "height": 2.4,
+      "sill": 0
+    },
+    "kitchen-side": {
+      "wall": "left",
+      "kind": "window",
+      "offset": 8.24,
+      "width": 1.4,
+      "height": 1.35,
+      "sill": 1.05
+    }
+  },
+  "finishes": {
+    "facade": {
+      "material": "plaster-fine",
+      "color": "#F5F2EA"
+    },
+    "gables": {
+      "material": "wood-oak",
+      "color": "#FFFFFF"
+    },
+    "base": {
+      "material": "plaster-fine",
+      "color": "#D7D1C6"
+    },
+    "roof": {
+      "material": "metal-seam",
+      "color": "#414B54"
+    },
+    "frames": {
+      "material": "metal-coated",
+      "color": "#282A2C"
+    },
+    "entry-door": {
+      "material": "wood-oak",
+      "color": "#B69174"
+    },
+    "glazing": {
+      "material": "glass-clear",
+      "color": "#FFFFFF"
+    },
+    "surround": {
+      "material": "plaster-fine",
+      "color": "#403C3C"
+    },
+    "garage": {
+      "material": "metal-coated",
+      "color": "#3B3838"
+    }
+  },
+  "options": {
+    "shape": "Dwuspadowy",
+    "lights": 2,
+    "soffit": "Drewno",
+    "doorStyle": "Z przeszkleniem",
+    "shades": "Żaluzje",
+    "shadeDrop": 32,
+    "gates": "Dwie pojedyncze",
+    "unshaded": [
+      "corner"
+    ],
+    "splits": [
+      "corner"
+    ],
+    "pitch": 24
+  }
+}
